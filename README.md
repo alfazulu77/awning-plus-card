@@ -46,6 +46,24 @@ Quando aggiorni il file, cambia l'URL in `/local/awning-plus-card.js?v=2` (poi `
 
 > Usa **un solo** metodo: con entrambi la card viene caricata due volte.
 
+### Personalizzare dall'editor visuale
+
+1. Apri la plancia e tocca la **matita** in alto a destra.
+2. Tocca **Modifica** sulla card.
+3. Se vedi il codice YAML, tocca **Mostra editor visuale** in basso a sinistra.
+4. Apri una sezione, cambia le opzioni (l'anteprima si aggiorna subito) e premi **Salva**.
+
+| Sezione | Cosa si cambia |
+|---|---|
+| **Tessuto e strisce** | colori, senso, tipo e numero di strisce, mantovana |
+| **Meteo e sensori che comandano la tenda** | meteo, anemometro, pioggia, termometro, luce, limite vento |
+| **Altri termometri e sensori** | sensori a piacere con nome, icona e umidità |
+| **Struttura e sfondo** | **punto di vista**, sfondo, specchia, colori di struttura e muro, misure, lucine |
+| **Animazioni** | complete, ridotte o spente, tempo di apertura |
+| **Comandi** | inverti, mostra il riquadro Apertura, avvisi, automazioni, luci |
+
+**Cambiare la vista:** in **Struttura e sfondo → Punto di vista** scegli *Dal basso, di lato*, *Di fronte* o *Dall'alto*. **Specchia** gira la scena dall'altro lato. In YAML: `view: below`, `view: front`, `view: above` e `mirror: true`.
+
 ## 🇬🇧 English
 
 A **Home Assistant** card that draws your awning in 3D and really moves it, following the actual position. It works with any `cover` entity: animated opening and closing, custom fabric (colours, stripe direction, valance), live weather in the scene, any sensors you like, and real Home Assistant automations created from the card (wind/rain protection, sun and heat, times).
@@ -59,6 +77,24 @@ HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/awning-p
 1. Download [`awning-plus-card.js`](https://github.com/alfazulu77/awning-plus-card/raw/main/awning-plus-card.js) and copy it to `/config/www/awning-plus-card.js` (create `www` if missing, then restart Home Assistant).
 2. **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/awning-plus-card.js`, type **JavaScript module**.
 3. Reload the page. After each update change the URL to `/local/awning-plus-card.js?v=2`, `?v=3`… Use only one of the two methods.
+
+### Customise with the visual editor
+
+1. Open the dashboard and tap the **pencil** at the top right.
+2. Tap **Edit** on the card.
+3. If you see YAML code, tap **Show visual editor** at the bottom left.
+4. Open a section, change the options (the preview updates at once) and press **Save**.
+
+| Section | What you can change |
+|---|---|
+| **Fabric and stripes** | colours, stripe direction, type and number, valance |
+| **Weather and sensors controlling the awning** | weather, anemometer, rain, thermometer, light, wind limit |
+| **Other thermometers and sensors** | any sensor with name, icon and humidity |
+| **Frame and background** | **point of view**, background, mirror, frame and wall colours, sizes, fairy lights |
+| **Animations** | full, reduced or off, opening time |
+| **Controls** | invert, show the Position box, warnings, automations, lights |
+
+**Change the view:** in **Frame and background → Point of view** choose *From below, side*, *Front* or *From above*. **Mirror** flips the scene. In YAML: `view: below`, `view: front`, `view: above` and `mirror: true`.
 
 ## Uso / Usage
 
