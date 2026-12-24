@@ -68,7 +68,8 @@ extra:
 | `invert` | `true` se 100% = chiusa / if 100% = closed | `false` |
 | `light` | `light.*`, `switch.*` | |
 | `controls` | `full` `compact` `none` | `full` |
-| `animations` `show_wind` `show_rain` `show_weather` `show_auto` `confirm` | `true` `false` | `true` |
+| `animations` | `full` `light` `off` (anche per singolo dispositivo dalla finestra Info / also per device, in the Info window) | `full` |
+| `show_wind` `show_rain` `show_weather` `show_auto` `confirm` | `true` `false` | `true` |
 
 ## Sicurezza / Safety
 
