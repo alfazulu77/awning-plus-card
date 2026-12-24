@@ -2,6 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
+![Versione](https://img.shields.io/badge/versione-1.2.0-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -104,3 +105,11 @@ extra:
 Le automazioni dipendono da Home Assistant, dalla rete e dai sensori: **non sostituiscono** il sensore vento collegato direttamente al motore. Il vento dei servizi meteo è una stima della zona. Rispetta i limiti del manuale della tenda. / Automations depend on Home Assistant, your network and your sensors: they **do not replace** a wind sensor wired to the motor. Wind from weather services is an area estimate. Respect the limits in your awning manual.
 
 Licenza MIT / MIT licence.
+
+## Versioni / Changelog
+
+La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
+
+- **1.2.0** – opzione per nascondere il riquadro Apertura / option to hide the Position box
+- **1.1.0** – animazioni complete, ridotte o spente, anche per singolo dispositivo / full, reduced or no animations, also per device
+- **1.0.0** – prima versione / first version
