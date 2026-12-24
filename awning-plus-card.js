@@ -1,7 +1,7 @@
 /*! Tenda+ / Awning+ card per Home Assistant — https://github.com/alfazulu77/awning-plus-card — MIT */
 (() => {
 'use strict';
-const CARD_VERSION = '1.2.0';
+const CARD_VERSION = '1.2.1';
 const TXT = {
   it: {
     desc: 'La tua tenda da sole animata, con meteo, sensori e automazioni', open: 'Aperta', closed: 'Chiusa', opening: 'Si sta aprendo', closing: 'Si sta chiudendo', offline: 'Non disponibile', at: 'Aperta al',
@@ -58,14 +58,17 @@ const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 /* ───────────── Scena 3D su canvas / 3D scene on canvas ───────────── */
 function makeScene(cv) {
   const c = cv.getContext('2d'); let W = 400, H = 300, dpr = 1, raf = 0, vis = true, last = 0, tm = 0, run = false, o = null, p = null, drops = [], clouds = [[.12, .16, 1], [.5, .1, .75], [.83, .22, 1.15], [.3, .3, .6]];
-  let C, Fv, Rv, Uv, FL;
+  let C, Fv, Rv, Uv, FL, OX = 0, OY = 0;
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nrm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
   function camera() {
     const s = Math.max(o.w / 4, o.d / 3.2), V = { below: [[-5, 1.05, 1.95], [0, 2.02, 1.7], .84], front: [[0, 1.55, 8.6], [0, 1.75, 0], 1.12], above: [[-3.3, 4.9, 7.6], [.2, 1.6, .9], 1.12] }[o.view] || [[-5, 1.05, 1.95], [0, 2.02, 1.7], .84];
-    C = [V[0][0] * s, V[0][1] * (s * .4 + .6), V[0][2] * s]; Fv = nrm(sub(V[1], C)); Rv = nrm(cross(Fv, [0, 1, 0])); Uv = cross(Rv, Fv); FL = V[2] * Math.min(W, H * 1.34);
+    C = [V[0][0] * s, V[0][1] * (s * .4 + .6), V[0][2] * s]; Fv = nrm(sub(V[1], C)); Rv = nrm(cross(Fv, [0, 1, 0])); Uv = cross(Rv, Fv); FL = V[2] * Math.min(W, H * 1.34); OX = OY = 0;
+    /* inquadra la tenda tutta aperta, qualunque sia la misura / frame the fully open awning, whatever its size */
+    const t = .235, y1 = 3.02 - o.d * Math.sin(t), z1 = .2 + o.d * Math.cos(t), b = [[-1, 3.15, .3], [1, 3.15, .3], [-1, y1 - .35, z1], [1, y1 - .35, z1]].map(q => { const k = cam([q[0] * (o.w / 2 + .1), q[1], q[2]]); return [k[0] / Math.max(k[2], .4), -k[1] / Math.max(k[2], .4)]; }), X = b.map(q => q[0]), Y = b.map(q => q[1]), mm = a => [Math.min(...a), Math.max(...a)], [xa, xb] = mm(X), [ya, yb] = mm(Y);
+    if (o.w > 4.6 || o.d > 3.6 || o.w < 3.2) { FL = Math.min(W * .86 / (xb - xa), H * .5 / (yb - ya)); OX = -FL * (xa + xb) / 2; OY = H * .36 - H / 2 - FL * (ya + yb) / 2; }
   }
   const cam = P => { const d = sub(P, C); return [dot(d, Rv), dot(d, Uv), dot(d, Fv)]; };
-  const scr = q => [W / 2 + (o.mirror ? -1 : 1) * FL * q[0] / q[2], H / 2 - FL * q[1] / q[2]];
+  const scr = q => [W / 2 + (o.mirror ? -1 : 1) * (FL * q[0] / q[2] + OX), H / 2 - FL * q[1] / q[2] + OY];
   const prj = P => { const q = cam(P); q[2] = Math.max(q[2], .15); return scr(q); };
   function poly(pts, fill, stroke, lw) {
     const N = .15, a = pts.map(cam), out = [];
@@ -116,6 +119,7 @@ function makeScene(cv) {
     const nrmY = [0, Math.cos(tilt), Math.sin(tilt)], under = dot(nrmY, sub(C, [0, y0, z0])) < 0, S = stripes(), glow = under ? (night ? .8 : dull ? .8 : .9) : 1.02;
     const fabric = () => {
       const n = 12, along = o.stripes === 'along' || o.stripes === 'none';
+      if (S.length > 1) { const q = []; for (let i = 0; i <= n; i++) q.push(fab(-w2, i / n)); for (let i = n; i >= 0; i--) q.push(fab(w2, i / n)); poly(q, shade(o.c1 === o.c2 ? o.c1 : mix(o.c1, o.c2, .5), glow)); } /* fondo: niente fessure tra le strisce / backing: no gaps between stripes */
       if (along) for (const [a, b, col] of S) { const xa = -w2 + a * o.w, xb = -w2 + b * o.w + .004, q = []; for (let i = 0; i <= n; i++) q.push(fab(xa, i / n)); for (let i = n; i >= 0; i--) q.push(fab(xb, i / n)); poly(q, shade(col, glow)); }
       else if (o.stripes === 'across') { const cyc = o.d; for (const [a, b, col] of S) { const s1 = 1 - a * cyc / D, s0 = 1 - b * cyc / D; if (s1 <= 0) continue; const lo = Math.max(0, s0) - .002, m = 5, q = []; for (let i = 0; i <= m; i++) q.push(fab(-w2 + o.w * i / m, s1)); for (let i = m; i >= 0; i--) q.push(fab(-w2 + o.w * i / m, Math.max(0, lo))); poly(q, shade(col, glow)); } }
       else { const L = o.w + o.d, q0 = [fab(-w2, 0), fab(w2, 0), fab(w2, 1), fab(-w2, 1)]; poly(q0, shade(o.c1, glow)); c.save(); c.beginPath(); q0.map(prj).forEach((s, i) => i ? c.lineTo(...s) : c.moveTo(...s)); c.clip(); for (const [a, b, col] of S) { const ua = a * L, ub = b * L, at = (u, s) => fab(-w2 + u - (1 - s) * D - (o.d - D) * 0, s); poly([at(ua, 1), at(ub + .01, 1), at(ub + .01, 0), at(ua, 0)], shade(col, glow)); } c.restore(); }

@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
-![Versione](https://img.shields.io/badge/versione-1.2.0-orange)
+![Versione](https://img.shields.io/badge/versione-1.2.1-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **🇮🇹 [Italiano](#-italiano) · 🇬🇧 [English](#-english)**
@@ -110,6 +110,7 @@ Licenza MIT / MIT licence.
 
 La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
 
+- **1.2.1** – tessuto sempre coprente e inquadratura giusta per le tende larghe / solid fabric and correct framing for wide awnings
 - **1.2.0** – opzione per nascondere il riquadro Apertura / option to hide the Position box
 - **1.1.0** – animazioni complete, ridotte o spente, anche per singolo dispositivo / full, reduced or no animations, also per device
 - **1.0.0** – prima versione / first version
