@@ -1,0 +1,6 @@
+{
+  "name": "Tenda+ / Awning+ card",
+  "filename": "awning-plus-card.js",
+  "render_readme": true,
+  "homeassistant": "2024.10.0"
+}
