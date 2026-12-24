@@ -23,13 +23,41 @@ Una card per **Home Assistant** che disegna la tua tenda da sole in 3D e la muov
 ![Automazioni](images/automations.png)
 ![Stili](images/styles.png)
 
-**Installazione:** HACS → ⋮ → Repository personalizzati → `https://github.com/alfazulu77/awning-plus-card`, categoria **Dashboard**. Scarica **Tenda+ / Awning+ card** e ricarica la pagina.
+### Installazione con HACS
+
+1. **HACS** → **⋮** → **Repository personalizzati**.
+2. Incolla `https://github.com/alfazulu77/awning-plus-card`, categoria **Dashboard**, **Aggiungi**.
+3. Cerca **Tenda+ / Awning+ card** e premi **Scarica**.
+4. Ricarica la pagina (nell'app: chiudila e riaprila).
+
+HACS aggiunge da solo la risorsa `/hacsfiles/awning-plus-card/awning-plus-card.js`.
+
+### Installazione manuale
+
+1. Scarica [`awning-plus-card.js`](https://github.com/alfazulu77/awning-plus-card/raw/main/awning-plus-card.js).
+2. Copialo nella cartella `www` dentro la configurazione di Home Assistant: `/config/www/awning-plus-card.js`. Se `www` non esiste, creala e riavvia Home Assistant.
+3. **Impostazioni → Plance → ⋮ → Risorse → Aggiungi risorsa** (serve la *Modalità avanzata* nel profilo):
+   - URL: `/local/awning-plus-card.js`
+   - Tipo: **Modulo JavaScript**
+4. Ricarica la pagina.
+
+Quando aggiorni il file, cambia l'URL in `/local/awning-plus-card.js?v=2` (poi `?v=3`…), altrimenti resta in memoria la versione vecchia.
+
+> Usa **un solo** metodo: con entrambi la card viene caricata due volte.
 
 ## 🇬🇧 English
 
 A **Home Assistant** card that draws your awning in 3D and really moves it, following the actual position. It works with any `cover` entity: animated opening and closing, custom fabric (colours, stripe direction, valance), live weather in the scene, any sensors you like, and real Home Assistant automations created from the card (wind/rain protection, sun and heat, times).
 
-**Install:** HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/awning-plus-card`, category **Dashboard**.
+### Install with HACS
+
+HACS → ⋮ → Custom repositories → `https://github.com/alfazulu77/awning-plus-card`, category **Dashboard**. Download **Tenda+ / Awning+ card** and reload the page. HACS adds the resource `/hacsfiles/awning-plus-card/awning-plus-card.js` by itself.
+
+### Manual install
+
+1. Download [`awning-plus-card.js`](https://github.com/alfazulu77/awning-plus-card/raw/main/awning-plus-card.js) and copy it to `/config/www/awning-plus-card.js` (create `www` if missing, then restart Home Assistant).
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/awning-plus-card.js`, type **JavaScript module**.
+3. Reload the page. After each update change the URL to `/local/awning-plus-card.js?v=2`, `?v=3`… Use only one of the two methods.
 
 ## Uso / Usage
 
