@@ -1,7 +1,7 @@
 /*! Tenda+ / Awning+ card per Home Assistant — https://github.com/alfazulu77/awning-plus-card — MIT */
 (() => {
 'use strict';
-const CARD_VERSION = '1.2.1';
+const CARD_VERSION = '1.2.2';
 const TXT = {
   it: {
     desc: 'La tua tenda da sole animata, con meteo, sensori e automazioni', open: 'Aperta', closed: 'Chiusa', opening: 'Si sta aprendo', closing: 'Si sta chiudendo', offline: 'Non disponibile', at: 'Aperta al',
@@ -450,7 +450,9 @@ class AwningPlusCard extends HTMLElement {
     const tabs = [['cmd', T.cmd], ['wx', T.wx], ...(c.show_auto === false ? [] : [['auto', T.auto]]), ['info', T.info]]; this._html(el, `<div class="row"><div><div class="nm">${esc(c.name ?? d.e.attributes.friendly_name ?? '')}</div><div class="cap">${esc(d.label)}</div></div><button class="rnd" data-a="close" aria-label="${T.close}"><ha-icon icon="mdi:close"></ha-icon></button></div><div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-v="${k}" class="${k === t ? 'on' : ''}">${n}</button>`).join('')}</div>${b}${this._msg ? `<div class="toast" style="margin-top:10px">⚠️ ${esc(this._msg)}</div>` : ''}`);
   }
 }
-if (!customElements.get('awning-plus-card')) customElements.define('awning-plus-card', AwningPlusCard);
+/* Su alcune app e browser Home Assistant sostituisce il registro dei componenti dopo che la card si e' gia' registrata: si registra di nuovo / HA may swap the element registry after the card has loaded: register again */
+function registra(tag, K) { const f = () => { if (!customElements.get(tag)) customElements.define(tag, K); }; f(); customElements.whenDefined('home-assistant').then(f); let n = 0; const t = setInterval(() => { f(); if (++n > 150) clearInterval(t); }, 200); }
+registra('awning-plus-card', AwningPlusCard);
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === 'awning-plus-card')) window.customCards.push({ type: 'awning-plus-card', name: 'Tenda+ / Awning+', description: TXT[(navigator.language || 'en').startsWith('it') ? 'it' : 'en'].desc, preview: true, documentationURL: 'https://github.com/alfazulu77/awning-plus-card' });
 console.info(`%c TENDA+ CARD %c ${CARD_VERSION} `, 'background:#dcc18f;color:#2b1c10;font-weight:700', 'background:#222;color:#dcc18f');
