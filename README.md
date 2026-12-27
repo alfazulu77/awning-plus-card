@@ -1,5 +1,7 @@
 # Tenda+ / Awning+ card
 
+![Tenda+](images/icon.png)
+
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.10%2B-03a9f4)
 ![Versione](https://img.shields.io/badge/versione-1.2.1-orange)
