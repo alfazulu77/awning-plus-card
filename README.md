@@ -142,6 +142,30 @@ Le automazioni dipendono da Home Assistant, dalla rete e dai sensori: **non sost
 
 Licenza MIT / MIT licence.
 
+## Funziona con / Works with
+
+**Italiano.** Queste card si integrano tra loro. Ognuna funziona anche da sola.
+
+| Card | Cosa aggiunge |
+|---|---|
+| [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) | la casa in una schermata: apre la stanza in 3D e le card di stufa, tende e stampanti |
+| [Home3D](https://github.com/alfazulu77/Home3D) | la casa in 3D: toccando stufa, tenda o stampante si apre la sua card |
+| [Stove+](https://github.com/alfazulu77/stove-plus-card) | la stufa disegnata, con comandi e orari |
+| [Stampa3D+ / Printer3D+](https://github.com/alfazulu77/bambulab-printer3d-card) | le stampanti Bambu Lab con AMS e accessori |
+
+Non serve configurare nulla: **Home3D Dashboard** e **Home3D** trovano questa card nelle tue plance e la aprono con le sue impostazioni, comprese quelle fatte dall'editor. Puoi anche metterle tutte nella stessa vista.
+
+**English.** These cards work together. Each one also works on its own.
+
+| Card | What it adds |
+|---|---|
+| [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) | your house on one screen: opens rooms in 3D and the stove, awning and printer cards |
+| [Home3D](https://github.com/alfazulu77/Home3D) | your house in 3D: tap the stove, awning or printer to open its card |
+| [Stove+](https://github.com/alfazulu77/stove-plus-card) | your stove, drawn, with controls and schedules |
+| [Stampa3D+ / Printer3D+](https://github.com/alfazulu77/bambulab-printer3d-card) | Bambu Lab printers with AMS and accessories |
+
+Nothing to set up: **Home3D Dashboard** and **Home3D** find this card in your dashboards and open it with its own settings, including those made in the visual editor. You can also place them all in the same view.
+
 ## Versioni / Changelog
 
 La versione installata si legge in fondo alla scheda **Info** della card. / The installed version is shown at the bottom of the **Info** tab.
